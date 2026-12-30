@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WPT 48V — Wireless Charging Control</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- AUTH SECTION -->
+    <section id="auth-section" class="card">
+      <h1>WPT 48V Dashboard</h1>
+      <p class="muted">Login atau daftar akun agar username kamu tercatat di log kontrol.</p>
+
+      <div class="tabs">
+        <button id="tab-login" class="active" type="button">Login</button>
+        <button id="tab-register" type="button">Daftar Akun</button>
+      </div>
+
+      <form id="auth-form">
+        <div id="username-group" class="hidden">
+          <label for="username-input">Username</label>
+          <input id="username-input" type="text" placeholder="contoh: budi_wpt" />
+        </div>
+        <label for="email-input">Email</label>
+        <input id="email-input" type="email" required placeholder="nama@email.com" />
+
+        <label for="password-input">Password</label>
+        <input id="password-input" type="password" required minlength="6" placeholder="Minimal 6 karakter" />
+
+        <button id="auth-submit" type="submit" class="btn primary">Masuk</button>
+      </form>
+      <p id="auth-message" class="msg"></p>
+    </section>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboard-section" class="hidden">
+      <header class="topbar card">
+        <div>
+          <h2>Wireless Charging Two Wheeler (48V)</h2>
+          <p class="muted">
+            User: <strong id="current-user">-</strong> | Role: <strong id="current-role">-</strong>
+          </p>
+        </div>
+        <div class="topbar-actions">
+          <span id="conn-badge" class="badge offline">OFFLINE</span>
+          <span id="mode-badge" class="badge sim">DUMMY</span>
+          <button id="logout-btn" class="btn secondary" type="button">Logout</button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Suhu TX (Coil Pemancar)</h3>
+          <div class="metric"><span id="temp-tx">--</span> °C</div>
+          <small class="muted">Sumber: <span id="data-source">-</span></small>
+        </div>
+
+        <div class="card">
+          <h3>Suhu RX (Coil Penerima)</h3>
+          <div class="metric"><span id="temp-rx">--</span> °C</div>
+          <small class="muted">Heartbeat: <span id="heartbeat">0</span></small>
+        </div>
+
+        <div class="card">
+          <h3>Status Relay & Fault</h3>
+          <div class="metric"><span id="relay-actual">OFF</span></div>
+          <small id="fault-text" class="muted">Thermal Fault: Normal</small>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Kontrol Relay</h3>
+          <div class="actions">
+            <button id="relay-on-btn" class="btn success" type="button">Nyalakan Relay</button>
+            <button id="relay-off-btn" class="btn danger" type="button">Matikan Relay</button>
+            <button id="reset-fault-btn" class="btn warning" type="button">Reset Fault</button>
+          </div>
+          <label for="temp-limit-input">Batas Suhu Trip (°C)</label>
+          <div class="row">
+            <input id="temp-limit-input" type="number" step="0.5" min="30" max="100" value="60" />
+            <button id="save-limit-btn" class="btn primary" type="button">Simpan</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Simulator Dummy (Tanpa Hardware)</h3>
+          <p class="muted">Aktif otomatis saat <code>/meta/sim_mode = true</code>. Matikan saat ESP32-S3 asli dipakai.</p>
+          <div class="actions">
+            <button id="toggle-sim-btn" class="btn secondary" type="button">Toggle Sim Mode</button>
+          </div>
+          <small class="muted">Saat relay ON, suhu TX/RX naik pelan; > batas suhu memicu trip otomatis.</small>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Log Aktivitas (Siapa yang Mengontrol)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Username</th>
+              <th>Aksi</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody id="logs-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
